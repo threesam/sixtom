@@ -64,6 +64,14 @@ describe('Umami CRO event instrumentation', () => {
 		})
 	}
 
+	it.each(['waitlist_started', 'waitlist_invalid', 'waitlist_valid_submit'])(
+		'tracks %s on the waitlist forms',
+		(event) => {
+			const script = readFileSync(resolve(COMPONENT_DIR, '../waitlist-analytics.js'), 'utf-8')
+			expect(script).toContain(`track('${event}'`)
+		}
+	)
+
 	it('BookCta wires data-umami-event to its event prop', () => {
 		const contents = readFileSync(resolve(COMPONENT_DIR, 'BookCta.svelte'), 'utf-8')
 		expect(contents).toContain('data-umami-event={event}')

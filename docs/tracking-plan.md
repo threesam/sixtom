@@ -9,7 +9,7 @@ Umami, self-hosted at analytics.sixtom.com. No cookies; `?test` ejects a browser
 | ------------ | -------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
 | 1. land      | pageview                                                                                                       | browser                           | every visit, with referrer + `utm_*`                                         |
 | 2. intent    | `cta_hero_waitlist`, `cta_hero_teardown`, `cta_faq_book`, `footer_book`, `footer_notify`, …                    | browser click                     | clicks, bots with JS included                                                |
-| 3a. waitlist | `cta_waitlist_submit` / `cta_notify_submit` → **`notify_signup_success`**                                      | click / **server**                | the server event only counts real signups (same guard as the listmonk write) |
+| 3a. waitlist | `cta_waitlist_submit` / `cta_notify_submit` → **`notify_signup_success`**                                      | click / **server**                | server accepted the form and sent mail. Listmonk adds are counted separately |
 | 3b. qualify  | `book_step_next` (`step`) → `book_submit` → **`book_qualified`** / **`book_disqualified`** (`stage`, `budget`) | click / **server**                | server events skip honeypot, time-trap and the e2e address                   |
 | 4. booked    | `book_qualified_booking_click` → cal.com booking                                                               | click / Studio `/api/cal` webhook | the booking itself lives in Studio's leads pipeline, not Umami               |
 
@@ -17,6 +17,25 @@ Bold events are the conversions. They fire from the server with the visitor's
 IP + user agent in the payload, so Umami puts them in the same session as the
 pageview that carried the UTMs. That's what makes "signups by source" readable
 (Umami → Attribution, or a Funnel report: `/` → `book_submit` → `book_qualified`).
+
+## waitlist validation
+
+Compare distinct visits on the same page. Both forms set `source` to `home` or
+`notify`. The existing button events count clicks, including clicks on an
+incomplete form. Pressing Enter can also submit.
+
+- `waitlist_started` records the first edit to either visible field per form.
+- `waitlist_invalid` records each field the browser flags. One attempt can flag
+  both fields. Only the field name (`email` or `message`) and a fixed reason
+  (`required`, `format` or `other`) accompany the source. No input values or
+  validation messages are sent.
+- `waitlist_valid_submit` records the browser submit event after native
+  validation. Delivery can still fail. Compare with POSTs to `/notify` and
+  `notify_signup_success` in separate steps.
+
+A visitor can correct errors and submit in the same visit. Count the first
+success per visit and reconcile new list memberships separately. A repeat
+submission can send mail again without adding a new member.
 
 ## engagement, on every page
 

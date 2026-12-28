@@ -284,10 +284,15 @@
 	<div class="bg-surface/90 relative mx-auto w-full max-w-md rounded-2xl p-6 md:max-w-2xl md:p-12">
 		<h2 class={h2Class}>{o.close.heading}</h2>
 
-		<!-- csr=false: plain cross-route POST to the /notify action. No JS anywhere
-			     on this page — the visitor lands on /notify with the server-rendered
-			     result. Honeypot + rate limit + validation still apply server-side. -->
-		<form method="post" action="/notify?/notify" class="mt-10 max-w-xl space-y-4">
+		<!-- csr=false: the form posts to /notify even without JavaScript.
+		     Analytics observes the native submit. The server handles validation,
+		     the honeypot and rate limiting and renders the result. -->
+		<form
+			data-waitlist="home"
+			method="post"
+			action="/notify?/notify"
+			class="mt-10 max-w-xl space-y-4"
+		>
 			<!-- Placeholders only, as on /book: each field says what goes in it, and the
 			     labels are for screen readers. No visible label on one field and not the other. -->
 			<label class="sr-only" for="waitlist-email">email address</label>

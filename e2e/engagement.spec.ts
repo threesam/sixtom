@@ -72,3 +72,65 @@ test('a link off the site is counted, a link within it is not', async ({ page })
 		['outbound-click', { host: 'example.com', path: '/there', from: '/' }]
 	])
 })
+
+for (const [path, source] of [
+	['/', 'home'],
+	['/notify', 'notify']
+] as const) {
+	test(`waitlist analytics on ${path} distinguish validation from a submit without typed values`, async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 })
+		const calls = await named(page, 'waitlist_')
+		await page.goto(path)
+		const form = page.locator('form')
+		const email = form.locator('[name="email"]')
+		const submit = form.locator('button[type="submit"]')
+		// Keep this document and the spy alive through both the native and enhanced submit.
+		await form.evaluate((element) => {
+			element.addEventListener(
+				'submit',
+				(e) => {
+					e.preventDefault()
+					e.stopImmediatePropagation()
+				},
+				{ capture: true }
+			)
+		})
+		await form.locator('input[name="company"]').evaluate((element) => {
+			element.dispatchEvent(new Event('input', { bubbles: true }))
+		})
+		expect(await calls()).toEqual([])
+		await email.fill('incomplete')
+		await submit.click()
+		await email.fill('reader@example.com')
+		await form.locator('textarea[name="message"]').fill('private project description')
+		await submit.click()
+		expect(await calls()).toEqual([
+			['waitlist_started', { source }],
+			['waitlist_invalid', { source, field: 'email', reason: 'format' }],
+			['waitlist_invalid', { source, field: 'message', reason: 'required' }],
+			['waitlist_valid_submit', { source }]
+		])
+	})
+}
+
+test('waitlist analytics ignore other forms', async ({ page }) => {
+	const calls = await named(page, 'waitlist_')
+	await page.goto('/notify')
+	await page.evaluate(() => {
+		// Exercise the guard in a document where the tracker is actually running.
+		const form = document.createElement('form')
+		const email = document.createElement('input')
+		email.name = 'email'
+		email.required = true
+		form.append(email)
+		document.body.append(form)
+		email.dispatchEvent(new Event('input', { bubbles: true }))
+		email.checkValidity()
+		form.dispatchEvent(new Event('submit', { bubbles: true }))
+	})
+	expect(await calls()).toEqual([])
+	await page.goto('/book')
+	await expect(page.locator('script[src*="waitlist-analytics"]')).toHaveCount(0)
+})

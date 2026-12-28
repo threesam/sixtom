@@ -6,6 +6,7 @@
 	// The file itself, served as it is: the home page ships no framework code
 	// (csr = false), so the tracker is loaded by a script tag, not imported.
 	import engagement from '#lib/engagement.js?url'
+	import waitlistAnalytics from '#lib/waitlist-analytics.js?url&no-inline'
 	import {
 		breadcrumbJsonLd,
 		organizationJsonLd,
@@ -38,6 +39,9 @@
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: JSON.stringify of typed in-repo content -->
 	{@html jsonLdHtml + (crumbs ? renderJsonLd(crumbs) : '')}
 	<script type="module" src={engagement}></script>
+	{#if page.url.pathname === '/' || page.url.pathname === '/notify'}
+		<script type="module" src={waitlistAnalytics}></script>
+	{/if}
 </svelte:head>
 
 <main class="font-sans antialiased">
