@@ -43,6 +43,7 @@
 			<p class="text-fg-muted mt-6 text-lg leading-relaxed">{grandSlam.lead}</p>
 
 			<form
+				data-waitlist="notify"
 				method="post"
 				action="?/notify"
 				use:enhance={() => {
