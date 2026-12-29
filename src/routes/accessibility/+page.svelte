@@ -59,9 +59,9 @@
 			<section>
 				<h2 class="text-fg text-xl font-semibold tracking-tight">found a problem</h2>
 				<p class="mt-3">
-					tell me through the <a href="/notify" data-umami-event="a11y_report_notify"
-						>waitlist form</a
-					>
+					tell me through the <a href="/notify" data-umami-event="a11y_report_notify">
+						waitlist form
+					</a>
 					(mention accessibility), or on
 					<a href={site.operator.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
 					or <a href={site.operator.xUrl} target="_blank" rel="noopener noreferrer">X</a>.

@@ -76,8 +76,9 @@
 							<span
 								aria-hidden="true"
 								class="text-fg-subtle inline-block transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
-								>+</span
 							>
+								+
+							</span>
 							<span class="text-fg text-base font-semibold md:text-lg">{group.title}</span>
 						</span>
 						<span class="text-fg-subtle shrink-0 text-sm font-semibold tabular-nums">
@@ -115,8 +116,9 @@
 				<p class="text-fg-muted text-base">you pay</p>
 				<p class="text-fg flex flex-wrap gap-x-1.5 text-base font-semibold md:justify-end">
 					{#each o.ledger.payParts as part (part.text)}
-						{#if part.struck}<s class="text-fg-subtle">{part.text}</s>{:else}<span>{part.text}</span
-							>{/if}
+						{#if part.struck}<s class="text-fg-subtle">{part.text}</s>{:else}<span>
+								{part.text}
+							</span>{/if}
 					{/each}
 				</p>
 			</div>
