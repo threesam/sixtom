@@ -75,14 +75,18 @@ describe('processSubmission — protection layers', () => {
 		if (!result.ok) expect(result.status).toBe(400)
 	})
 
-	it.each(['not-an-email', '.lead@example.com', 'lead@ex..com', 'name,lead@example.com'])(
-		'rejects %s before either message is sent',
-		async (email) => {
-			const result = await processSubmission(makeFormData({ email }), mockEvent())
-			expect(result).toMatchObject({ ok: false, status: 400 })
-			expect(sendMail).not.toHaveBeenCalled()
-		}
-	)
+	it.each([
+		'not-an-email',
+		'.lead@example.com',
+		'lead@ex..com',
+		'name,lead@example.com',
+		'"team<lead"@example.com',
+		'"team>lead"@example.com'
+	])('rejects %s before either message is sent', async (email) => {
+		const result = await processSubmission(makeFormData({ email }), mockEvent())
+		expect(result).toMatchObject({ ok: false, status: 400 })
+		expect(sendMail).not.toHaveBeenCalled()
+	})
 
 	it('preserves the exact mailbox for confirmation and reply-to', async () => {
 		const email = "o'connor+team@EXAMPLE.com"

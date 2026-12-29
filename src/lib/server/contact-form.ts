@@ -75,7 +75,7 @@ function isRateLimited(ip: string): boolean {
 // Nodemailer may drop or rewrite a malformed address. Check before starting
 // either send so the notification cannot succeed while confirmation fails.
 function isSingleMailbox(email: string): boolean {
-	if (!EMAIL_REGEX.test(email)) return false
+	if (!EMAIL_REGEX.test(email) || /[<>]/.test(email)) return false
 	const parsed = parseAddresses(email, { flatten: true })
 	return parsed.length === 1 && parsed[0]?.address === email
 }
