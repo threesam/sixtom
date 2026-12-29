@@ -100,9 +100,11 @@
 			<a
 				href="https://threesam.com"
 				data-umami-event="case_study_garden_link"
-				class="text-accent hover:underline">threesam.com</a
-			> — from Next.js to SvelteKit. same routes, same design, same everything. a 1:1 swap. here's what
-			happened.
+				class="text-accent hover:underline"
+			>
+				threesam.com
+			</a> — from Next.js to SvelteKit. same routes, same design, same everything. a 1:1 swap. here's
+			what happened.
 		</p>
 
 		<!-- STAT BAND -->
@@ -186,8 +188,10 @@
 				WebGL cloud shaders, voronoi images, metaball simulations, particle-text effects, a three.js
 				scene. React's value is diffing a tree and batching updates; canvas and WebGL bypass the DOM
 				entirely. the component tree was already mostly <code
-					class="bg-border rounded px-1.5 py-0.5 font-mono text-sm">useEffect</code
+					class="bg-border rounded px-1.5 py-0.5 font-mono text-sm"
 				>
+					useEffect
+				</code>
 				hooks pretending to be declarative. clean test for whether a better-fit framework shows up in
 				the numbers.
 			</p>
@@ -234,8 +238,10 @@
 							font-size="9"
 							fill="var(--color-fg-subtle)"
 							font-family="var(--font-sans)"
-							letter-spacing="0.05em">{v}</text
+							letter-spacing="0.05em"
 						>
+							{v}
+						</text>
 					{/each}
 
 					<!-- rows -->
@@ -251,8 +257,10 @@
 							text-anchor="end"
 							font-size="11"
 							font-family="var(--font-sans)"
-							fill="var(--color-fg)">{row.route}</text
+							fill="var(--color-fg)"
 						>
+							{row.route}
+						</text>
 
 						<!-- connecting line -->
 						<line
@@ -278,8 +286,10 @@
 							font-size="11"
 							font-family="var(--font-sans)"
 							fill="var(--color-accent)"
-							font-weight="600">+{row.delta}</text
+							font-weight="600"
 						>
+							+{row.delta}
+						</text>
 					{/each}
 				</svg>
 
@@ -312,9 +322,11 @@
 			<p class="mt-8">
 				the port was a pruning pass too. one commit deleted 5,557 lines: dead audio code, orphan
 				canvases, deprecated route stubs, duplicate libs shadowing each other across the old and new <code
-					class="bg-border rounded px-1.5 py-0.5 font-mono text-sm">src/</code
-				> trees. the codebase landed at ~60% of its original size — back below the wall. the model can
-				hold the whole thing in its head again.
+					class="bg-border rounded px-1.5 py-0.5 font-mono text-sm"
+				>
+					src/
+				</code> trees. the codebase landed at ~60% of its original size — back below the wall. the model
+				can hold the whole thing in its head again.
 			</p>
 			<p class="mt-4">
 				the component shape got simpler too. canvas logic that had been jammed into
@@ -358,29 +370,37 @@
 					href="https://github.com/threesam/garden/pull/29"
 					data-umami-event="case_study_github_link"
 					data-umami-event-pr="29"
-					class="text-accent hover:underline">#29</a
+					class="text-accent hover:underline"
 				>
+					#29
+				</a>
 				(port),
 				<a
 					href="https://github.com/threesam/garden/pull/30"
 					data-umami-event="case_study_github_link"
 					data-umami-event-pr="30"
-					class="text-accent hover:underline">#30</a
+					class="text-accent hover:underline"
 				>
+					#30
+				</a>
 				(perf),
 				<a
 					href="https://github.com/threesam/garden/pull/31"
 					data-umami-event="case_study_github_link"
 					data-umami-event-pr="31"
-					class="text-accent hover:underline">#31</a
+					class="text-accent hover:underline"
 				>
+					#31
+				</a>
 				(content-prerender hotfix),
 				<a
 					href="https://github.com/threesam/garden/pull/33"
 					data-umami-event="case_study_github_link"
 					data-umami-event-pr="33"
-					class="text-accent hover:underline">#33</a
-				> (route rename).
+					class="text-accent hover:underline"
+				>
+					#33
+				</a> (route rename).
 			</p>
 		</footer>
 	</div>

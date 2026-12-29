@@ -75,10 +75,26 @@ describe('processSubmission — protection layers', () => {
 		if (!result.ok) expect(result.status).toBe(400)
 	})
 
-	it('rejects malformed email', async () => {
-		const result = await processSubmission(makeFormData({ email: 'not-an-email' }), mockEvent())
-		expect(result.ok).toBe(false)
-		if (!result.ok) expect(result.status).toBe(400)
+	it.each([
+		'not-an-email',
+		'.lead@example.com',
+		'lead@ex..com',
+		'name,lead@example.com',
+		'"team<lead"@example.com',
+		'"team>lead"@example.com'
+	])('rejects %s before either message is sent', async (email) => {
+		const result = await processSubmission(makeFormData({ email }), mockEvent())
+		expect(result).toMatchObject({ ok: false, status: 400 })
+		expect(sendMail).not.toHaveBeenCalled()
+	})
+
+	it('preserves the exact mailbox for confirmation and reply-to', async () => {
+		const email = "o'connor+team@EXAMPLE.com"
+		const result = await processSubmission(makeFormData({ email }), mockEvent(), 'waitlist')
+		expect(result.ok).toBe(true)
+		expect(sendMail).toHaveBeenCalledTimes(2)
+		expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({ to: email }))
+		expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({ replyTo: email }))
 	})
 
 	it('rejects header injection (CRLF in email)', async () => {

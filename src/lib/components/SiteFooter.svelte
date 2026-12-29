@@ -17,35 +17,47 @@
 		</a>
 		<div class="text-fg-subtle flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
 			<span>© {year}</span>
-			<a href="/log" data-umami-event="footer_log" class="no-link hover:text-fg transition-colors"
-				>log</a
-			>
-			<a href="/faq" data-umami-event="footer_faq" class="no-link hover:text-fg transition-colors"
-				>faq</a
-			>
+			<a href="/log" data-umami-event="footer_log" class="no-link hover:text-fg transition-colors">
+				log
+			</a>
+			<a href="/faq" data-umami-event="footer_faq" class="no-link hover:text-fg transition-colors">
+				faq
+			</a>
 			<a
 				href="/notify"
 				data-umami-event="footer_notify"
-				class="no-link hover:text-fg transition-colors">waitlist</a
+				class="no-link hover:text-fg transition-colors"
 			>
-			<a href="/book" data-umami-event="footer_book" class="no-link hover:text-fg transition-colors"
-				>intro call</a
+				waitlist
+			</a>
+			<a
+				href="/book"
+				data-umami-event="footer_book"
+				class="no-link hover:text-fg transition-colors"
 			>
+				intro call
+			</a>
 			<a
 				href="/privacy"
 				data-umami-event="footer_privacy"
-				class="no-link hover:text-fg transition-colors">privacy</a
+				class="no-link hover:text-fg transition-colors"
 			>
+				privacy
+			</a>
 			<a
 				href="/terms"
 				data-umami-event="footer_terms"
-				class="no-link hover:text-fg transition-colors">terms</a
+				class="no-link hover:text-fg transition-colors"
 			>
+				terms
+			</a>
 			<a
 				href="/accessibility"
 				data-umami-event="footer_accessibility"
-				class="no-link hover:text-fg transition-colors">accessibility</a
+				class="no-link hover:text-fg transition-colors"
 			>
+				accessibility
+			</a>
 			<!-- the garden's guide coin, 1:1 at inline scale — CSS-only flip so the
 			     zero-JS home keeps it -->
 			<a

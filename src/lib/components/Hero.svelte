@@ -42,12 +42,16 @@
 		>
 			<span
 				class="text-fg-muted block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight max-md:whitespace-nowrap"
-				style="--fit: {FIT[0]}">{beatOne}</span
+				style="--fit: {FIT[0]}"
 			>
+				{beatOne}
+			</span>
 			<span
 				class="block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight max-md:whitespace-nowrap"
-				style="--fit: {FIT[1]}">{beatTwo}</span
+				style="--fit: {FIT[1]}"
 			>
+				{beatTwo}
+			</span>
 		</h1>
 		<!-- Three text elements: headline (the problem), lead (what you get), CTAs.
 		     offerLine stays in content for the JSON-LD description. -->

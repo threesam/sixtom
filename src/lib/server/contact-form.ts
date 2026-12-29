@@ -1,4 +1,5 @@
 import nodemailer, { type Transporter } from 'nodemailer'
+import parseAddresses from 'nodemailer/lib/addressparser'
 import * as env from '$app/env/private'
 import type { RequestEvent } from '@sveltejs/kit'
 import { site } from '#lib/content/site.js'
@@ -69,6 +70,14 @@ function isRateLimited(ip: string): boolean {
 	recentAttempts.push(now)
 	requestLog.set(ip, recentAttempts)
 	return recentAttempts.length > RATE_LIMIT_MAX_REQUESTS
+}
+
+// Nodemailer may drop or rewrite a malformed address. Check before starting
+// either send so the notification cannot succeed while confirmation fails.
+function isSingleMailbox(email: string): boolean {
+	if (!EMAIL_REGEX.test(email) || /[<>]/.test(email)) return false
+	const parsed = parseAddresses(email, { flatten: true })
+	return parsed.length === 1 && parsed[0]?.address === email
 }
 
 function hasHeaderInjection(value: string): boolean {
@@ -162,7 +171,7 @@ export async function processSubmission(
 		name.length > MAX_NAME_LENGTH ||
 		email.length > MAX_EMAIL_LENGTH ||
 		message.length > MAX_MESSAGE_LENGTH ||
-		!EMAIL_REGEX.test(email) ||
+		!isSingleMailbox(email) ||
 		hasHeaderInjection(name) ||
 		hasHeaderInjection(email)
 	) {

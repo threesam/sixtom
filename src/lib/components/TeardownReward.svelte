@@ -34,6 +34,8 @@
 	<a
 		href="/terms"
 		data-umami-event="reward_terms_link"
-		class="text-fg mt-4 inline-block text-sm underline underline-offset-4">read the full terms →</a
+		class="text-fg mt-4 inline-block text-sm underline underline-offset-4"
 	>
+		read the full terms →
+	</a>
 </div>
