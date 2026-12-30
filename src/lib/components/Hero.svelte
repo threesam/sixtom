@@ -41,13 +41,13 @@
 			class="text-fg @container leading-[1.04] font-bold tracking-tight md:text-[clamp(2.5rem,9.5vw,5.75rem)]"
 		>
 			<span
-				class="text-fg-muted block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight max-md:whitespace-nowrap"
+				class="text-fg-muted block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight"
 				style="--fit: {FIT[0]}"
 			>
 				{beatOne}
 			</span>
 			<span
-				class="block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight max-md:whitespace-nowrap"
+				class="block text-balance max-md:text-[length:calc(100cqw*var(--fit))] max-md:tracking-tight"
 				style="--fit: {FIT[1]}"
 			>
 				{beatTwo}
