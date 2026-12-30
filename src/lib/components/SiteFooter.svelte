@@ -15,7 +15,10 @@
 		>
 			<span>six</span><span class="chip"><span>to</span></span><span class="m">m</span>
 		</a>
-		<div class="text-fg-subtle flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
+		<!-- leading-6 and no row gap: each link is 24px tall to hit, rows where they were -->
+		<div
+			class="text-fg-subtle flex flex-wrap items-center justify-center gap-x-5 text-xs leading-6"
+		>
 			<span>© {year}</span>
 			<a href="/log" data-umami-event="footer_log" class="no-link hover:text-fg transition-colors">
 				log
