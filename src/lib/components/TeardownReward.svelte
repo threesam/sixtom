@@ -28,6 +28,8 @@
 <div
 	id={PANEL_ID}
 	popover
+	role="dialog"
+	aria-label="credit terms"
 	class="border-border bg-surface text-fg-muted backdrop:bg-surface/60 m-auto w-[calc(100vw-3rem)] max-w-sm rounded-lg border p-5 text-base leading-relaxed shadow-xl"
 >
 	<p>{close.creditTerms}</p>
