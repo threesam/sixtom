@@ -7,21 +7,11 @@
 		title: string
 		eyebrow: string
 		heroImage: string
-		accentColor?: string
 		clickable?: boolean
 		headingLevel?: 1 | 2
 	}
 
-	let {
-		id,
-		href,
-		title,
-		eyebrow,
-		heroImage,
-		accentColor = 'var(--color-coin)',
-		clickable = false,
-		headingLevel = 1
-	}: Props = $props()
+	let { id, href, title, eyebrow, heroImage, clickable = false, headingLevel = 1 }: Props = $props()
 
 	let cardEl: HTMLElement | undefined = $state()
 
@@ -54,7 +44,7 @@
 	/>
 	<p
 		class="eyebrow absolute top-6 left-1/2 z-10 -translate-x-1/2 text-sm md:top-8"
-		style="color: {accentColor}"
+		style="color: oklch(14.5% 0 0)"
 	>
 		{eyebrow}
 	</p>
