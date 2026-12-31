@@ -1,7 +1,13 @@
 {
 	"redirects": [
 		{ "source": "/log/garden-porty", "destination": "/log/garden-party", "permanent": true },
-		{ "source": "/tax", "destination": "/", "permanent": true }
+		{ "source": "/tax", "destination": "/", "permanent": true },
+		{ "source": "/about", "destination": "/", "permanent": true },
+		{ "source": "/about-us", "destination": "/", "permanent": true },
+		{ "source": "/our-story", "destination": "/", "permanent": true },
+		{ "source": "/contact", "destination": "/notify", "permanent": true },
+		{ "source": "/contact-us", "destination": "/notify", "permanent": true },
+		{ "source": "/log/threesam-sveltekit-port", "destination": "/log", "permanent": true }
 	],
 	"headers": [
 		{
